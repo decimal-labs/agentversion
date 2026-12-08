@@ -93,7 +93,7 @@ def _quantize_generation_config(gen_config: dict[str, Any]) -> dict[str, Any]:
     for key, value in gen_config.items():
         if key in _RUNTIME_ONLY_KEYS:
             continue
-        if key in _QUANTIZE_STEPS and isinstance(value, (int, float)):
+        if key in _QUANTIZE_STEPS and isinstance(value, (int, float)) and not isinstance(value, bool):
             result[key] = quantize_float(float(value), _QUANTIZE_STEPS[key])
         else:
             result[key] = value

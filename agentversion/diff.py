@@ -162,10 +162,14 @@ def model_severity(
     details: list[str] = []
     severity: Severity = "minor"
 
-    old_provider = str(old.get("provider", "")).lower()
-    new_provider = str(new.get("provider", "")).lower()
-    old_model = str(old.get("model", ""))
-    new_model = str(new.get("model", ""))
+    raw_old_provider = old.get("provider")
+    raw_new_provider = new.get("provider")
+    raw_old_model = old.get("model")
+    raw_new_model = new.get("model")
+    old_provider = str(raw_old_provider).lower() if raw_old_provider is not None else ""
+    new_provider = str(raw_new_provider).lower() if raw_new_provider is not None else ""
+    old_model = str(raw_old_model) if raw_old_model is not None else ""
+    new_model = str(raw_new_model) if raw_new_model is not None else ""
 
     if old_provider and old_provider != new_provider:
         details.append(f"provider: {old_provider!r} → {new_provider!r}")
