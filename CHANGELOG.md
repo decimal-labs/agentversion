@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-09
+
+### Fixed
+- Treat `None` `provider`/`model` values as empty when computing manifest diffs instead of stringifying `"none"`.
+- Skip `bool` values during numeric float quantization in the manifest hasher.
+- Update `init` prompt example model names to current models.
+
 ## [0.2.4] - 2026-11-10
 
 ### Changed
