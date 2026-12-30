@@ -132,7 +132,11 @@ def diff(old_manifest: str, new_manifest: str, output_json: bool, fail_on_breaki
 
 @cli.command()
 def init() -> None:
-    """Initialize a new manifest file interactively."""
+    """Initialize a new manifest file interactively.
+
+    Write <agent-name>-manifest.json in the current directory. If the file
+    already exists, it will be overwritten without confirmation.
+    """
     from agentversion.hasher import compute_and_set_hashes
     from agentversion.ids import mint_id
 

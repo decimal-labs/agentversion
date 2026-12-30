@@ -51,6 +51,19 @@ def test_cli_help():
     assert "AgentVersion" in result.output
 
 
+def test_init_help():
+    """Init help should describe the output and warn about overwrites."""
+    runner = CliRunner()
+    with runner.isolated_filesystem():
+        result = runner.invoke(cli, ["init", "--help"])
+        assert result.exit_code == 0
+        assert not list(Path.cwd().iterdir())
+    help_text = " ".join(result.output.split())
+    assert "<agent-name>-manifest.json" in help_text
+    assert "current directory" in help_text
+    assert "overwritten without confirmation" in help_text
+
+
 def test_cli_version():
     """CLI --version should show version."""
     runner = CliRunner()
