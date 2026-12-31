@@ -57,7 +57,7 @@ def from_decimalai_sdk() -> tuple[dict, dict] | None:
     v2 = decimalai.export_manifest(extract_from_config(
         agent_name="support-agent",
         prompts={"system": "You are a helpful support assistant."},
-        models={"default": {"provider": "anthropic", "model": "claude-haiku-4-5"}},
+        models={"default": {"provider": "anthropic", "model": "claude-haiku-5-5"}},
         tools=[
             {"name": "lookup_order", "description": "Look up an order by id."},
             {"name": "issue_refund", "description": "Issue a refund for an order."},
