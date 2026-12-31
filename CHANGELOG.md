@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `agentversion dataset validate` prints a snapshot's ID instead of `ok`.
+
 ## [0.2.5] - 2026-12-09
 
 ### Fixed

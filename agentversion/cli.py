@@ -389,6 +389,12 @@ def dataset_validate(dataset_file: str) -> None:
         "step": Step,
         "dataset_snapshot": DatasetSnapshot,
     }
+    id_field_map: dict[str, str] = {
+        "task": "task_id",
+        "episode": "episode_id",
+        "step": "step_id",
+        "dataset_snapshot": "snapshot_id",
+    }
 
     with open(dataset_file) as f:
         data = json.load(f)
@@ -401,7 +407,7 @@ def dataset_validate(dataset_file: str) -> None:
     try:
         model_cls = kind_map[kind]
         obj = model_cls.model_validate(data)
-        console.print(f"[green]✓[/green] Valid {kind}: {getattr(obj, f'{kind}_id', 'ok')}")
+        console.print(f"[green]✓[/green] Valid {kind}: {getattr(obj, id_field_map[kind])}")
     except Exception as e:
         console.print(f"[red]✗[/red] Invalid {kind}: {e}")
         raise SystemExit(1)
