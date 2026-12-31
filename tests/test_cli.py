@@ -303,6 +303,54 @@ class TestDatasetCli:
         result = runner.invoke(cli, ["dataset", "validate", str(f)])
         assert result.exit_code == 0, result.output
         assert "task" in result.output.lower()
+        assert t.task_id in result.output
+
+    def test_validate_episode(self, tmp_path):
+        from agentversion.dataset import Episode
+
+        ep = Episode(
+            episode_id=mint_id("episode"),
+            task_id=mint_id("task"),
+            status="success",
+        )
+        f = tmp_path / "episode.json"
+        f.write_text(ep.model_dump_json())
+        runner = CliRunner()
+        result = runner.invoke(cli, ["dataset", "validate", str(f)])
+        assert result.exit_code == 0, result.output
+        assert ep.episode_id in result.output
+
+    def test_validate_step(self, tmp_path):
+        from agentversion.dataset import Step
+
+        step = Step(
+            step_id=mint_id("step"),
+            episode_id=mint_id("episode"),
+            index=0,
+            step_type="llm_call",
+        )
+        f = tmp_path / "step.json"
+        f.write_text(step.model_dump_json())
+        runner = CliRunner()
+        result = runner.invoke(cli, ["dataset", "validate", str(f)])
+        assert result.exit_code == 0, result.output
+        assert step.step_id in result.output
+
+    def test_validate_dataset_snapshot(self, tmp_path):
+        from agentversion.dataset import DatasetSnapshot
+
+        snap = DatasetSnapshot(
+            snapshot_id=mint_id("dataset_snapshot"),
+            name="eval-snapshot",
+            dataset_type="eval",
+            created_at=datetime.now(timezone.utc),
+        )
+        f = tmp_path / "snapshot.json"
+        f.write_text(snap.model_dump_json())
+        runner = CliRunner()
+        result = runner.invoke(cli, ["dataset", "validate", str(f)])
+        assert result.exit_code == 0, result.output
+        assert snap.snapshot_id in result.output
 
     def test_validate_unknown_kind(self, tmp_path):
         f = tmp_path / "bad.json"
